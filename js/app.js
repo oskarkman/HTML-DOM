@@ -51,6 +51,8 @@ function scoreCheck() {
 function resetGame () {
   count = 0;
   button.disabled = false;
+  button.innerText = "Click me";
+  text.style.color = "black";
 }
 
 function changeColor () {
