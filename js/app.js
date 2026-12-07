@@ -14,6 +14,11 @@ button.addEventListener ("click", () => {
 });
 
 
+button.addEventListener ("mouseover", () => {
+  console.log("mouseover");
+});
+
+
 // Functions
 function changeText() {
   textOne.innerText = counter;
