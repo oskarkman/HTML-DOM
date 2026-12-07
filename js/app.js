@@ -44,11 +44,13 @@ function changeText() {
 function scoreCheck() {
   if (count >= winningScore) {
     text.innerText = "You win!";
+    button.disabled = true;
   }
 }
 
 function resetGame () {
   count = 0;
+  button.disabled = false;
 }
 
 function changeColor () {
