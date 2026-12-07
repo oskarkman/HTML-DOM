@@ -9,13 +9,13 @@ const text = document.getElementById("text");
 const button = document.getElementById("button0");
 const resetButton = document.getElementById("buttonReset");
 
-
 // Events
 button.addEventListener("click", () => {
   changeText();
   increaseNumber(increasePerClick);
   updateNumber();
   scoreCheck();
+  changeColor();
 });
 
 resetButton.addEventListener("click", () => {
@@ -49,4 +49,22 @@ function scoreCheck() {
 
 function resetGame () {
   count = 0;
+}
+
+function changeColor () {
+  if (count <= 2499) {
+    text.style.color = "black";
+  }
+  else if (count <= 4999) {
+    text.style.color = "yellow";
+  }
+  else if (count <= 7499) {
+    text.style.color = "orange";
+  }
+  else if (count <= 9999) {
+    text.style.color = "red";
+  }
+  else {
+    text.style.color = "green";
+  }
 }
