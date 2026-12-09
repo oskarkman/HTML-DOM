@@ -9,6 +9,17 @@ const text = document.getElementById("text");
 const button = document.getElementById("button0");
 const resetButton = document.getElementById("buttonReset");
 
+const textInput = document.getElementById("textInput");
+
+textInput.addEventListener ("focusout", () => {
+  console.log("Hey!");
+  console.log(checkInput(textInput.value));
+});
+
+function checkInput(personnummer) {
+  return personnummer.length === 10 || personnummer.length === 12;
+}
+
 // Events
 button.addEventListener("click", () => {
   changeText();
