@@ -10,10 +10,16 @@ const button = document.getElementById("button0");
 const resetButton = document.getElementById("buttonReset");
 
 const textInput = document.getElementById("textInput");
+const warning = document.getElementById("warning");
 
 textInput.addEventListener ("focusout", () => {
-  console.log("Hey!");
   console.log(checkInput(textInput.value));
+  if (!checkInput(textInput.value)) {
+    warning.innerText = "Invalid";
+  }
+  else {
+    warning.innerText = "!";
+  }
 });
 
 function checkInput(personnummer) {
