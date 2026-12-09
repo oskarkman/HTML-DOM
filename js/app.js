@@ -3,6 +3,8 @@ let count = 0;
 let increasePerClick = 500;
 const winningScore = 10000;
 
+let entries = [];
+
 
 // References
 const text = document.getElementById("text");
@@ -11,9 +13,12 @@ const resetButton = document.getElementById("buttonReset");
 
 const textInput = document.getElementById("textInput");
 const warning = document.getElementById("warning");
+const saveButton = document.getElementById("saveButton");
+
 
 textInput.addEventListener ("focusout", () => {
   console.log(checkInput(textInput.value));
+
   if (!checkInput(textInput.value)) {
     warning.innerText = "Invalid";
   }
@@ -22,8 +27,23 @@ textInput.addEventListener ("focusout", () => {
   }
 });
 
+saveButton.addEventListener("click", () => {
+  storeInput();
+  showInput();
+});
+
 function checkInput(personnummer) {
   return personnummer.length === 10 || personnummer.length === 12;
+}
+
+function storeInput() {
+  entries.push(textInput.value);
+}
+
+function showInput () {
+  entries.forEach((element) => {
+    console.log(element);
+  });
 }
 
 // Events
